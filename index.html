@@ -3,16 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anastasiya Tys | QA</title>
+  <meta name="description" content="Anastasiya Tys, QA Engineer. From the machine's hardware to the cloud.">
+  <title>Anastasiya Tys | QA Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500&display=swap">
+  <style>
+    :root {
+      --bg: #121417;
+      --text: #ece9e4;
+      --muted: #a9abae;
+      --brass: #d9a45f;
+      --rule: #3b3d40;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(120deg, #121417 45%, #24272b) var(--bg);
+      min-height: 100vh;
+      color: var(--text);
+      font: 400 1.05rem/1.6 Ubuntu, system-ui, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; border-radius: 4px; }
+    p { margin: 0; }
+    svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .wrap { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
+
+    /* not ready yet: visible, but not clickable */
+    .soon { color: #8d9094; cursor: default; }
+    .soon small { font-size: .7rem; color: var(--brass); margin-left: .35rem; }
+
+    /* top bar */
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+    .logo { display: flex; align-items: center; gap: .7rem; font-size: 1.4rem; white-space: nowrap; }
+    .logo svg, .logo b { color: var(--brass); font-weight: 400; }
+    .menu { display: flex; gap: 2.2rem; }
+    .menu a[aria-current] { color: var(--brass); border-bottom: 2px solid var(--brass); }
+
+    /* buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .65rem 1.3rem; border: 1px solid var(--brass); border-radius: 10px;
+      white-space: nowrap; transition: background .2s, transform .2s;
+    }
+    a.btn:hover { background: rgba(217, 164, 95, .16); transform: translateY(-2px); }
+    .btn.gold { background: linear-gradient(160deg, #ecc48a, #c48f4b); color: #17130d; font-weight: 500; }
+    a.btn.gold:hover { background: linear-gradient(160deg, #f5d29d, #d39d57); }
+    .btn.soon { border-color: var(--rule); }
+
+    /* intro */
+    .intro { padding: 4.5rem 0 4rem; max-width: 40rem; }
+    h1 { margin: 0; font-weight: 300; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.1; letter-spacing: -.02em; }
+    .role { display: flex; align-items: center; gap: 1.2rem; margin: .6rem 0 1.6rem; color: var(--brass); font-size: 1.7rem; }
+    .role::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--brass), transparent); }
+    .lead { font-size: 1.35rem; line-height: 1.5; margin-bottom: 1.2rem; }
+    .lead em { color: var(--brass); font-weight: 500; }
+    .more { color: var(--muted); max-width: 34rem; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2.2rem 0 1.6rem; }
+    .links { display: flex; gap: 1.5rem; }
+    .links a { border-bottom: 1px solid var(--rule); }
+    .links a:hover { color: var(--brass); border-color: var(--brass); }
+
+    /* four columns */
+    .four { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); padding: 2.5rem 0 4rem; text-align: center; }
+    .four div { padding: 0 1.2rem; }
+    .four div + div { border-left: 1px solid var(--rule); }
+    .four svg { color: var(--brass); }
+    .four h2 { margin: .5rem 0 .3rem; font-size: 1.2rem; font-weight: 400; }
+    .four p { color: var(--muted); font-size: .98rem; line-height: 1.5; }
+
+    @media (max-width: 60rem) {
+      header { flex-wrap: wrap; }
+      .menu { order: 3; width: 100%; flex-wrap: wrap; gap: .4rem 1.4rem; }
+      .four { grid-template-columns: 1fr 1fr; gap: 2.2rem 0; }
+      .four div:nth-child(3) { border-left: 0; }
+    }
+    @media (max-width: 34rem) {
+      .wrap { padding: 0 1.2rem; }
+      .intro { padding: 2.8rem 0 3rem; }
+      header .btn { display: none; }
+      .four div { padding: 0 .7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
 </head>
 <body>
-  <h1>Anastasiya Tys</h1>
-  <p>QA</p>
-  <p>Lucky me, this field is full of fascinating, never-ending stuff to explore. Because shift everywhere, not only left!</p>
-  <p>And that's not only about the SDLC. QA starts in the machine's hardware and ends somewhere thousands of kilometres away, in the cloud.</p>
-  <p>
-    <a href="https://github.com/steelpush-aqa">GitHub</a> ·
-    <a href="https://www.linkedin.com/in/anastasiya-tys">LinkedIn</a>
-  </p>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/">
+        <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2v30M11 8l4-6 4 6M9 12c-5 3-6 10-2 15M21 12c5 3 6 10 2 15"/></svg>
+        <span>steelpush <b>AQA</b></span>
+      </a>
+      <nav class="menu">
+        <a href="/" aria-current="page">Home</a>
+        <a href="https://github.com/steelpush-aqa?tab=repositories">Projects</a>
+        <span class="soon">About<small>soon</small></span>
+        <span class="soon">Blog<small>soon</small></span>
+        <span class="soon">CV<small>soon</small></span>
+      </nav>
+      <a class="btn" href="https://www.linkedin.com/in/anastasiya-tys">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+        Get in Touch
+      </a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Anastasiya Tys</h1>
+        <p class="role">QA Engineer</p>
+        <p class="lead">Lucky me, this field is full of fascinating, never-ending stuff to explore. Because <em>shift</em> everywhere, not only left!</p>
+        <p class="more">And that's not only about the SDLC. QA starts in the machine's hardware and ends somewhere thousands of kilometres away, in the cloud.</p>
+        <div class="buttons">
+          <a class="btn gold" href="https://github.com/steelpush-aqa?tab=repositories">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+            Explore Projects
+          </a>
+          <span class="btn soon">View CV<small>soon</small></span>
+          <span class="btn soon">Read the Blog<small>soon</small></span>
+        </div>
+        <p class="links">
+          <a href="https://github.com/steelpush-aqa">GitHub</a>
+          <a href="https://www.linkedin.com/in/anastasiya-tys">LinkedIn</a>
+        </p>
+      </section>
+
+      <section class="four">
+        <div>
+          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg>
+          <h2>Test &amp; Automate</h2>
+          <p>Find the edge cases.</p>
+        </div>
+        <div>
+          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5.500V3M12 21v-2.500M5.500 12H3M21 12h-2.500M7.400 7.400L5.600 5.600M18.400 18.400l-1.800-1.800M7.400 16.600l-1.800 1.800M18.400 5.600l-1.800 1.800"/></svg>
+          <h2>Build &amp; Improve</h2>
+          <p>Make systems more reliable.</p>
+        </div>
+        <div>
+          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.5-7 0-9 1.500zM12 6.500v13"/></svg>
+          <h2>Collect Knowledge</h2>
+          <p>Store, learn, and share (my own coppermind).</p>
+        </div>
+        <div>
+          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.500a4.500 4.500 0 0 1-.4-9 6 6 0 0 1 11.500 1.200A4 4 0 0 1 17.500 18.500z"/></svg>
+          <h2>Explore Further</h2>
+          <p>From hardware to the cloud, there's always another layer.</p>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
