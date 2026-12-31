@@ -7,70 +7,100 @@
   <title>Anastasiya Tys | QA Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher&family=Ubuntu:wght@400;500&display=swap">
   <style>
     :root {
       --bg: #121417;
       --text: #ece9e4;
       --muted: #a9abae;
-      --brass: #d9a45f;
+      --copper: #c58a5e;
       --rule: #3b3d40;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: linear-gradient(120deg, #121417 45%, #24272b) var(--bg);
+      background: linear-gradient(#0f1318, #1a222a) var(--bg);
       min-height: 100vh;
       color: var(--text);
       font: 400 1.05rem/1.6 Ubuntu, system-ui, sans-serif;
     }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; border-radius: 4px; }
+    a:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; border-radius: 4px; }
     p { margin: 0; }
     svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
     .wrap { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
 
     /* not ready yet: visible, but not clickable */
     .soon { color: #8d9094; cursor: default; }
-    .soon small { font-size: .7rem; color: var(--brass); margin-left: .35rem; }
+    .soon small { font-size: .7rem; color: var(--copper); margin-left: .35rem; }
 
     /* top bar */
     header { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
     .logo { display: flex; align-items: center; gap: .7rem; font-size: 1.4rem; white-space: nowrap; }
-    .logo svg, .logo b { color: var(--brass); font-weight: 400; }
+    .logo svg, .logo b { color: var(--copper); font-weight: 400; }
     .menu { display: flex; gap: 2.2rem; }
-    .menu a[aria-current] { color: var(--brass); border-bottom: 2px solid var(--brass); }
+    .menu a[aria-current] { color: var(--copper); border-bottom: 2px solid var(--copper); }
 
     /* buttons */
     .btn {
       display: inline-flex; align-items: center; gap: .6rem;
-      padding: .65rem 1.3rem; border: 1px solid var(--brass); border-radius: 10px;
+      padding: .65rem 1.3rem; border: 1px solid var(--copper); border-radius: 10px;
       white-space: nowrap; transition: background .2s, transform .2s;
     }
-    a.btn:hover { background: rgba(217, 164, 95, .16); transform: translateY(-2px); }
-    .btn.gold { background: linear-gradient(160deg, #ecc48a, #c48f4b); color: #17130d; font-weight: 500; }
-    a.btn.gold:hover { background: linear-gradient(160deg, #f5d29d, #d39d57); }
+    a.btn:hover { background: rgba(184, 125, 82, .18); transform: translateY(-2px); }
+    .btn.metal { background: linear-gradient(160deg, #c48d63, #ac7149); color: #17130d; font-weight: 500; }
+    a.btn.metal:hover { background: linear-gradient(160deg, #d29d73, #b87d52); }
     .btn.soon { border-color: var(--rule); }
 
     /* intro */
-    .intro { padding: 4.5rem 0 4rem; max-width: 40rem; }
-    h1 { margin: 0; font-weight: 300; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.1; letter-spacing: -.02em; }
-    .role { display: flex; align-items: center; gap: 1.2rem; margin: .6rem 0 1.6rem; color: var(--brass); font-size: 1.7rem; }
-    .role::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--brass), transparent); }
+    .intro { padding-block: 4.5rem 6rem; }
+    .intro > * { position: relative; max-width: 38rem; }
+    h1, h2, .logo, .role { font-family: Philosopher, Georgia, serif; }
+    h1 { margin: 0; font-weight: 400; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.1;  }
+    .role { display: flex; align-items: center; gap: 1.2rem; margin: .6rem 0 1.6rem; color: var(--copper); font-size: 1.7rem; }
+    .role::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--copper), transparent); }
     .lead { font-size: 1.35rem; line-height: 1.5; margin-bottom: 1.2rem; }
-    .lead em { color: var(--brass); font-weight: 500; }
-    .more { color: var(--muted); max-width: 34rem; }
+    .lead em { color: var(--copper); font-weight: 500; }
+    .more { color: #b9bcc0; max-width: 33rem; }
     .buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2.2rem 0 1.6rem; }
     .links { display: flex; gap: 1.5rem; }
     .links a { border-bottom: 1px solid var(--rule); }
-    .links a:hover { color: var(--brass); border-color: var(--brass); }
+    .links a:hover { color: var(--copper); border-color: var(--copper); }
+
+    /* steel mountain, with mist at its root */
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
+    .scene { position: absolute; inset: 0; pointer-events: none; }
+    .scene canvas { position: absolute; right: 0; bottom: 0; width: min(100%, 72rem); height: 100%; }
+    .mist { position: absolute; left: -40%; width: 180%; height: 55%; bottom: -12%; animation: drift 38s ease-in-out infinite alternate; }
+    .mist.one { background:
+      radial-gradient(28% 34% at 62% 62%, rgba(178,196,210,.42), transparent),
+      radial-gradient(34% 30% at 34% 78%, rgba(150,170,186,.30), transparent); }
+    .mist.two { background:
+      radial-gradient(24% 26% at 76% 48%, rgba(190,206,218,.30), transparent),
+      radial-gradient(30% 34% at 50% 84%, rgba(170,188,202,.38), transparent);
+      animation-duration: 55s; animation-direction: alternate-reverse; }
+    @keyframes drift { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+
+    /* text rises in, one line after another */
+    .intro > * { animation: rise .8s ease-out both; }
+    .intro > :nth-child(2) { animation-delay: .12s; }
+    .intro > :nth-child(3) { animation-delay: .24s; }
+    .intro > :nth-child(4) { animation-delay: .36s; }
+    .intro > :nth-child(5) { animation-delay: .48s; }
+    .intro > :nth-child(6) { animation-delay: .6s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+    /* light sliding over the copper button */
+    .btn.metal { position: relative; overflow: hidden; }
+    .btn.metal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,240,225,.55) 50%, transparent 60%); transform: translateX(-100%); }
+    a.btn.metal:hover::after { transform: translateX(100%); transition: transform .7s; }
 
     /* four columns */
-    .four { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); padding: 2.5rem 0 4rem; text-align: center; }
+    .four { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 2.5rem 4rem; text-align: center; }
     .four div { padding: 0 1.2rem; }
     .four div + div { border-left: 1px solid var(--rule); }
-    .four svg { color: var(--brass); }
-    .four h2 { margin: .5rem 0 .3rem; font-size: 1.2rem; font-weight: 400; }
+    .four svg { color: var(--copper); }
+    .four h2 { margin: .5rem 0 .3rem; font-size: 1.35rem; font-weight: 400; }
     .four p { color: var(--muted); font-size: .98rem; line-height: 1.5; }
 
     @media (max-width: 60rem) {
@@ -80,19 +110,21 @@
       .four div:nth-child(3) { border-left: 0; }
     }
     @media (max-width: 34rem) {
-      .wrap { padding: 0 1.2rem; }
-      .intro { padding: 2.8rem 0 3rem; }
+      .wrap { padding-inline: 1.2rem; }
+      .intro { padding-block: 2.8rem 17rem; }
+      .scene canvas { height: 21rem; }
+      .mist { height: 14rem; bottom: -3rem; }
       header .btn { display: none; }
       .four div { padding: 0 .7rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <a class="logo" href="/">
-                <svg width="40" height="47" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2c4 3 9 4.500 14 4.500V19c0 9-5.500 15-14 19C8.500 34 3 28 3 19V6.500C8 6.500 13 5 17 2z"/><g transform="translate(17 17.6) scale(1.6)" stroke="none"><path fill="currentColor" d="M1.5 0.5h3v1h-3zM1.5 -1.5h3v1h-3zM-4.5 0.5h3v1h-3zM-4.5 -1.5h3v1h-3zM2.5 1.5h3v1h-3zM2.5 -2.5h3v1h-3zM-5.5 1.5h3v1h-3zM-5.5 -2.5h3v1h-3zM3.5 2.5h3v1h-3zM3.5 -3.5h3v1h-3zM-6.5 2.5h3v1h-3zM-6.5 -3.5h3v1h-3z"/><path fill="#7cc0f2" d="M0.5 1.5h1v3h-1zM0.5 -4.5h1v3h-1zM-1.5 1.5h1v3h-1zM-1.5 -4.5h1v3h-1zM1.5 2.5h1v3h-1zM1.5 -5.5h1v3h-1zM-2.5 2.5h1v3h-1zM-2.5 -5.5h1v3h-1zM2.5 3.5h1v3h-1zM2.5 -6.5h1v3h-1zM-3.5 3.5h1v3h-1zM-3.5 -6.5h1v3h-1z"/></g></svg>
+        <svg width="40" height="47" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2c4 3 9 4.500 14 4.500V19c0 9-5.500 15-14 19C8.500 34 3 28 3 19V6.500C8 6.500 13 5 17 2z"/><g transform="translate(17 17.6) scale(1.6)" stroke="none"><path fill="currentColor" d="M1.5 0.5h3v1h-3zM1.5 -1.5h3v1h-3zM-4.5 0.5h3v1h-3zM-4.5 -1.5h3v1h-3zM2.5 1.5h3v1h-3zM2.5 -2.5h3v1h-3zM-5.5 1.5h3v1h-3zM-5.5 -2.5h3v1h-3zM3.5 2.5h3v1h-3zM3.5 -3.5h3v1h-3zM-6.5 2.5h3v1h-3zM-6.5 -3.5h3v1h-3z"/><path fill="#7cc0f2" d="M0.5 1.5h1v3h-1zM0.5 -4.5h1v3h-1zM-1.5 1.5h1v3h-1zM-1.5 -4.5h1v3h-1zM1.5 2.5h1v3h-1zM1.5 -5.5h1v3h-1zM-2.5 2.5h1v3h-1zM-2.5 -5.5h1v3h-1zM2.5 3.5h1v3h-1zM2.5 -6.5h1v3h-1zM-3.5 3.5h1v3h-1zM-3.5 -6.5h1v3h-1z"/></g></svg>
         <span>steelpush <b>AQA</b></span>
       </a>
       <nav class="menu">
@@ -107,15 +139,22 @@
         Get in Touch
       </a>
     </header>
+  </div>
 
-    <main>
-      <section class="intro">
+  <main>
+    <div class="hero">
+      <div class="scene" aria-hidden="true">
+        <canvas id="mountain"></canvas>
+        <div class="mist one"></div>
+        <div class="mist two"></div>
+      </div>
+      <section class="intro wrap">
         <h1>Anastasiya Tys</h1>
         <p class="role">QA Engineer</p>
         <p class="lead">Lucky me, this field is full of fascinating, never-ending stuff to explore. Because <em>shift</em> everywhere, not only left!</p>
         <p class="more">And that's not only about the SDLC. QA starts in the machine's hardware and ends somewhere thousands of kilometres away, in the cloud.</p>
         <div class="buttons">
-          <a class="btn gold" href="https://github.com/steelpush-aqa?tab=repositories">
+          <a class="btn metal" href="https://github.com/steelpush-aqa?tab=repositories">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
             Explore Projects
           </a>
@@ -127,30 +166,92 @@
           <a href="https://www.linkedin.com/in/anastasiya-tys">LinkedIn</a>
         </p>
       </section>
+    </div>
 
-      <section class="four">
-        <div>
-          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg>
-          <h2>Test &amp; Automate</h2>
-          <p>Find the edge cases.</p>
-        </div>
-        <div>
-          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5.500V3M12 21v-2.500M5.500 12H3M21 12h-2.500M7.400 7.400L5.600 5.600M18.400 18.400l-1.800-1.800M7.400 16.600l-1.800 1.800M18.400 5.600l-1.800 1.800"/></svg>
-          <h2>Build &amp; Improve</h2>
-          <p>Make systems more reliable.</p>
-        </div>
-        <div>
-          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.5-7 0-9 1.500zM12 6.500v13"/></svg>
-          <h2>Collect Knowledge</h2>
-          <p>Store, learn, and share (my own coppermind).</p>
-        </div>
-        <div>
-          <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.500a4.500 4.500 0 0 1-.4-9 6 6 0 0 1 11.500 1.200A4 4 0 0 1 17.500 18.500z"/></svg>
-          <h2>Explore Further</h2>
-          <p>From hardware to the cloud, there's always another layer.</p>
-        </div>
-      </section>
-    </main>
-  </div>
+    <section class="four wrap">
+      <div>
+        <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".6"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/></svg>
+        <h2>Test &amp; Automate</h2>
+        <p>Verify, validate, reduce risk. Automate what's worth repeating.</p>
+      </div>
+      <div>
+        <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 5.500V3M12 21v-2.500M5.500 12H3M21 12h-2.500M7.400 7.400L5.600 5.600M18.400 18.400l-1.800-1.800M7.400 16.600l-1.800 1.800M18.400 5.600l-1.800 1.800"/></svg>
+        <h2>Reliability &amp; Performance</h2>
+        <p>Find what gives way first: CPU, memory, disk or network. DevOps through a QA lens.</p>
+      </div>
+      <div>
+        <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3 5v13c4-.5 7 0 9 1.500 2-1.500 5-2 9-1.500V5c-4-.5-7 0-9 1.500zM12 6.500v13"/></svg>
+        <h2>Collect Knowledge</h2>
+        <p>Store, learn, and share (my own coppermind).</p>
+      </div>
+      <div>
+        <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.500a4.500 4.500 0 0 1-.4-9 6 6 0 0 1 11.500 1.200A4 4 0 0 1 17.500 18.500z"/></svg>
+        <h2>Explore Further</h2>
+        <p>From hardware to the cloud, there's always another layer.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // The mountain: a grid of steel plates, lit from the left, with ice on top.
+    const canvas = document.getElementById('mountain');
+    const ctx = canvas.getContext('2d');
+
+    // the same "random" numbers every time, so the mountain never changes
+    const rand = (x, z) => { const n = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return n - Math.floor(n); };
+    const smooth = (x, z) => {
+      const i = Math.floor(x), j = Math.floor(z), ease = t => t * t * (3 - 2 * t), u = ease(x - i), v = ease(z - j);
+      const top = rand(i, j) * (1 - u) + rand(i + 1, j) * u;
+      const low = rand(i, j + 1) * (1 - u) + rand(i + 1, j + 1) * u;
+      return top * (1 - v) + low * v;
+    };
+    const ridges = (x, z) => [1, 2, 4, 8].reduce((sum, f) => sum + (1 - Math.abs(2 * smooth(x * f + 9, z * f + 4) - 1)) / f, 0) / 1.9;
+
+    // [centre x, depth, height, width]
+    const peaks = [[.72, .40, 1, .36], [.53, .34, .50, .24], [.95, .30, .70, .26]];
+    const height = (x, z) => {
+      const cone = Math.max(...peaks.map(([px, pz, h, w]) => h * Math.max(0, 1 - Math.hypot((x - px) / w, (z - pz) / .6)) ** 1.25));
+      return cone * (.45 + .75 * ridges(x * 5, z * 3));
+    };
+
+    function drawMountain() {
+      const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      const cols = 80, rows = 34;
+      // every corner is nudged a little, so the plates look broken, not tiled
+      const point = (i, j) => {
+        const x = (i + .7 * rand(i, j) - .35) / cols, z = (j + .7 * rand(j, i + 50) - .35) / rows;
+        return [x, z, height(x, z)];
+      };
+      const screen = ([x, z, y]) => [x * w, h * (.80 + z * .20 - y * .80)];
+
+      for (let j = 0; j < rows; j++) for (let i = 0; i <= cols; i++) {
+        const a = point(i, j), b = point(i + 1, j), c = point(i, j + 1), d = point(i + 1, j + 1);
+        for (const [p, q, r] of (i + j) % 2 ? [[a, b, c], [b, d, c]] : [[a, b, d], [a, d, c]]) {
+          const y = (p[2] + q[2] + r[2]) / 3;
+          if (y < .01) continue;
+          // which way does this plate face? the more to the left, the brighter
+          const [ux, uz, uy] = q.map((v, k) => v - p[k]), [vx, vz, vy] = r.map((v, k) => v - p[k]);
+          const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+          const side = Math.sign(ny) / Math.hypot(nx, ny, nz);
+          const light = Math.max(0, Math.min(1, .34 - nx * side * .62 + ny * side * .5));
+          const ice = y > .40 + .16 * rand(i, j);
+          const from = ice ? [92, 111, 129] : [20, 26, 33], to = ice ? [198, 211, 221] : [116, 135, 151];
+          ctx.fillStyle = ctx.strokeStyle = `rgb(${from.map((v, k) => Math.round(v + (to[k] - v) * light))})`;
+          ctx.beginPath();
+          [p, q, r].forEach((v, k) => ctx[k ? 'lineTo' : 'moveTo'](...screen(v)));
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+      }
+      // dissolve the root into the mist
+      const fade = ctx.createLinearGradient(0, h * .54, 0, h * .86);
+      fade.addColorStop(0, 'transparent'); fade.addColorStop(1, '#000');
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+    }
+    drawMountain();
+    addEventListener('resize', drawMountain);
+  </script>
 </body>
 </html>
