@@ -17,6 +17,8 @@
       --rule: #3b3d40;
     }
     * { box-sizing: border-box; }
+    /* everything grows a little on big monitors */
+    html { font-size: clamp(16px, 9px + .43vw, 26px); }
     body {
       margin: 0;
       background: linear-gradient(#0f1318, #1a222a) var(--bg);
@@ -28,7 +30,7 @@
     a:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; border-radius: 4px; }
     p { margin: 0; }
     svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-    .wrap { max-width: 76rem; margin: 0 auto; padding: 0 2rem; }
+    .wrap { max-width: max(76rem, 84vw); margin: 0 auto; padding: 0 2rem; }
 
     /* not ready yet: visible, but not clickable */
     .soon { color: #8d9094; cursor: default; }
@@ -56,7 +58,7 @@
     .intro { padding-block: 4.5rem 6rem; }
     .intro > * { position: relative; max-width: 38rem; }
     h1, h2, .logo, .role { font-family: Philosopher, Georgia, serif; }
-    h1 { margin: 0; font-weight: 400; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.1;  }
+    h1 { margin: 0; font-weight: 400; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.1; }
     .role { display: flex; align-items: center; gap: 1.2rem; margin: .6rem 0 1.6rem; color: var(--copper); font-size: 1.7rem; }
     .role::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--copper), transparent); }
     .lead { font-size: 1.35rem; line-height: 1.5; margin-bottom: 1.2rem; }
@@ -70,7 +72,9 @@
     /* steel mountain, with mist at its root */
     .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
     .scene { position: absolute; inset: 0; pointer-events: none; }
-    .scene canvas { position: absolute; right: 0; bottom: 0; width: min(100%, 72rem); height: 100%; }
+    .scene canvas { position: absolute; right: 0; bottom: 0; width: min(100%, max(72rem, 64vw)); height: 100%; }
+    .far { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; }
+    .far path { stroke: none; }
     .mist { position: absolute; left: -40%; width: 180%; height: 55%; bottom: -12%; animation: drift 38s ease-in-out infinite alternate; }
     .mist.one { background:
       radial-gradient(28% 34% at 62% 62%, rgba(178,196,210,.42), transparent),
@@ -113,6 +117,7 @@
       .wrap { padding-inline: 1.2rem; }
       .intro { padding-block: 2.8rem 17rem; }
       .scene canvas { height: 21rem; }
+      .far { height: 13rem; }
       .mist { height: 14rem; bottom: -3rem; }
       header .btn { display: none; }
       .four div { padding: 0 .7rem; }
@@ -134,7 +139,7 @@
         <span class="soon">Blog<small>soon</small></span>
         <span class="soon">CV<small>soon</small></span>
       </nav>
-      <a class="btn" href="https://www.linkedin.com/in/anastasiya-tys">
+      <a class="btn" href="mailto:YOUR-ADDRESS@gmail.com">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
         Get in Touch
       </a>
@@ -144,6 +149,13 @@
   <main>
     <div class="hero">
       <div class="scene" aria-hidden="true">
+        <svg class="far" viewBox="0 0 1200 300" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4854"/><stop offset=".8" stop-color="#3a4854" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path fill="url(#haze)" opacity=".55" d="M0 96L34 70L58 88L92 34L112 58L128 50L170 104L204 86L246 132L290 108L330 146L372 120L420 158L470 138L530 172L600 150L680 180L760 160L1200 190V300H0z"/>
+          <path fill="url(#haze)" opacity=".8" d="M0 176L40 150L74 168L118 128L150 158L196 146L250 188L300 166L350 200L410 180L480 212L560 196L650 222L1200 230V300H0z"/>
+        </svg>
         <canvas id="mountain"></canvas>
         <div class="mist one"></div>
         <div class="mist two"></div>
@@ -162,6 +174,7 @@
           <span class="btn soon">Read the Blog<small>soon</small></span>
         </div>
         <p class="links">
+          <a href="mailto:YOUR-ADDRESS@gmail.com">Email</a>
           <a href="https://github.com/steelpush-aqa">GitHub</a>
           <a href="https://www.linkedin.com/in/anastasiya-tys">LinkedIn</a>
         </p>
