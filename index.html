@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher&family=Ubuntu:wght@400;500&display=swap">
   <style>
     :root {
-      --bg: #121417;
+      --bg: #141919;
       --text: #ece9e4;
       --muted: #a9abae;
-      --copper: #c58a5e;
+      --emerald: #2fae82;
       --rule: #3b3d40;
     }
     * { box-sizing: border-box; }
@@ -21,37 +21,39 @@
     html { font-size: clamp(16px, 9px + .43vw, 26px); }
     body {
       margin: 0;
-      background: linear-gradient(#0f1318, #1a222a) var(--bg);
+      background: var(--bg);
       min-height: 100vh;
       color: var(--text);
       font: 400 1.05rem/1.6 Ubuntu, system-ui, sans-serif;
     }
+    /* the stone wall behind everything */
+    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(14,18,19,.30), rgba(14,18,19,.45)), url(stone.jpg) center / cover; }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; border-radius: 4px; }
+    a:focus-visible { outline: 2px solid var(--emerald); outline-offset: 4px; border-radius: 4px; }
     p { margin: 0; }
     svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
     .wrap { max-width: max(76rem, 84vw); margin: 0 auto; padding: 0 2rem; }
 
     /* not ready yet: visible, but not clickable */
     .soon { color: #8d9094; cursor: default; }
-    .soon small { font-size: .7rem; color: var(--copper); margin-left: .35rem; }
+    .soon small { font-size: .7rem; color: var(--emerald); margin-left: .35rem; }
 
     /* top bar */
     header { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
     .logo { display: flex; align-items: center; gap: .7rem; font-size: 1.4rem; white-space: nowrap; }
-    .logo svg, .logo b { color: var(--copper); font-weight: 400; }
+    .logo svg, .logo b { color: var(--emerald); font-weight: 400; }
     .menu { display: flex; gap: 2.2rem; }
-    .menu a[aria-current] { color: var(--copper); border-bottom: 2px solid var(--copper); }
+    .menu a[aria-current] { color: var(--emerald); border-bottom: 2px solid var(--emerald); }
 
     /* buttons */
     .btn {
       display: inline-flex; align-items: center; gap: .6rem;
-      padding: .65rem 1.3rem; border: 1px solid var(--copper); border-radius: 10px;
+      padding: .65rem 1.3rem; border: 1px solid var(--emerald); border-radius: 10px;
       white-space: nowrap; transition: background .2s, transform .2s;
     }
-    a.btn:hover { background: rgba(184, 125, 82, .18); transform: translateY(-2px); }
-    .btn.metal { background: linear-gradient(160deg, #c48d63, #ac7149); color: #17130d; font-weight: 500; }
-    a.btn.metal:hover { background: linear-gradient(160deg, #d29d73, #b87d52); }
+    a.btn:hover { background: rgba(47, 174, 130, .16); transform: translateY(-2px); }
+    .btn.metal { background: linear-gradient(160deg, #16775a, #0a4a39); color: #f1f7f4; font-weight: 500; }
+    a.btn.metal:hover { background: linear-gradient(160deg, #187c5e, #0e5b47); }
     .btn.soon { border-color: var(--rule); }
 
     /* intro */
@@ -59,29 +61,41 @@
     .intro > * { position: relative; max-width: 38rem; }
     h1, h2, .logo, .role { font-family: Philosopher, Georgia, serif; }
     h1 { margin: 0; font-weight: 400; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1.1; }
-    .role { display: flex; align-items: center; gap: 1.2rem; margin: .6rem 0 1.6rem; color: var(--copper); font-size: 1.7rem; }
-    .role::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--copper), transparent); }
+    .role { display: flex; align-items: center; gap: 1.2rem; margin: .6rem 0 1.6rem; color: var(--emerald); font-size: 1.7rem; }
+    .role::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--emerald), transparent); }
     .lead { font-size: 1.35rem; line-height: 1.5; margin-bottom: 1.2rem; }
-    .lead em { color: var(--copper); font-weight: 500; }
+    .lead em { color: var(--emerald); font-weight: 500; }
     .more { color: #b9bcc0; max-width: 33rem; }
     .buttons { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2.2rem 0 1.6rem; }
     .links { display: flex; gap: 1.5rem; }
     .links a { border-bottom: 1px solid var(--rule); }
-    .links a:hover { color: var(--copper); border-color: var(--copper); }
+    .links a:hover { color: var(--emerald); border-color: var(--emerald); }
 
     /* steel mountain, with mist at its root */
     .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
     .scene { position: absolute; inset: 0; pointer-events: none; }
     .scene canvas { position: absolute; right: 0; bottom: 0; width: min(100%, max(72rem, 64vw)); height: 100%; }
+    /* northern lights */
+    .aurora { position: absolute; inset: -5% -5% 25% 34%; filter: blur(22px); opacity: .8;
+      -webkit-mask: linear-gradient(transparent, #000 30%, #000 60%, transparent); mask: linear-gradient(transparent, #000 30%, #000 60%, transparent);
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(9% 62% at 30% 42%, rgba(79,184,148,.75), transparent),
+        radial-gradient(7% 74% at 42% 34%, rgba(95,215,170,.8), transparent),
+        radial-gradient(10% 58% at 55% 44%, rgba(60,160,150,.7), transparent),
+        radial-gradient(7% 70% at 84% 36%, rgba(95,215,170,.65), transparent),
+        radial-gradient(11% 56% at 94% 46%, rgba(70,150,170,.6), transparent);
+      transform: skewX(-14deg); animation: lights 14s ease-in-out infinite alternate; }
+    @keyframes lights { from { transform: skewX(-18deg) translateX(-3%); opacity: .6; } to { transform: skewX(-8deg) translateX(4%); opacity: 1; } }
     .far { position: absolute; left: 0; bottom: 0; width: 100%; height: 62%; }
     .far path { stroke: none; }
     .mist { position: absolute; left: -40%; width: 180%; height: 55%; bottom: -12%; animation: drift 38s ease-in-out infinite alternate; }
     .mist.one { background:
-      radial-gradient(28% 34% at 62% 62%, rgba(178,196,210,.42), transparent),
-      radial-gradient(34% 30% at 34% 78%, rgba(150,170,186,.30), transparent); }
+      radial-gradient(28% 34% at 62% 62%, rgba(110,190,165,.36), transparent),
+      radial-gradient(34% 30% at 34% 78%, rgba(140,170,178,.26), transparent); }
     .mist.two { background:
-      radial-gradient(24% 26% at 76% 48%, rgba(190,206,218,.30), transparent),
-      radial-gradient(30% 34% at 50% 84%, rgba(170,188,202,.38), transparent);
+      radial-gradient(24% 26% at 76% 48%, rgba(120,205,175,.26), transparent),
+      radial-gradient(30% 34% at 50% 84%, rgba(160,188,194,.34), transparent);
       animation-duration: 55s; animation-direction: alternate-reverse; }
     @keyframes drift { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
 
@@ -94,16 +108,16 @@
     .intro > :nth-child(6) { animation-delay: .6s; }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 
-    /* light sliding over the copper button */
+    /* light sliding over the emerald button */
     .btn.metal { position: relative; overflow: hidden; }
-    .btn.metal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,240,225,.55) 50%, transparent 60%); transform: translateX(-100%); }
+    .btn.metal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(200,255,232,.35) 50%, transparent 60%); transform: translateX(-100%); }
     a.btn.metal:hover::after { transform: translateX(100%); transition: transform .7s; }
 
     /* four columns */
     .four { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 2.5rem 4rem; text-align: center; }
     .four div { padding: 0 1.2rem; }
     .four div + div { border-left: 1px solid var(--rule); }
-    .four svg { color: var(--copper); }
+    .four svg { color: var(--emerald); }
     .four h2 { margin: .5rem 0 .3rem; font-size: 1.35rem; font-weight: 400; }
     .four p { color: var(--muted); font-size: .98rem; line-height: 1.5; }
 
@@ -118,6 +132,7 @@
       .intro { padding-block: 2.8rem 17rem; }
       .scene canvas { height: 21rem; }
       .far { height: 13rem; }
+      .aurora { inset: auto -10% 7rem 15%; height: 22rem; }
       .mist { height: 14rem; bottom: -3rem; }
       header .btn { display: none; }
       .four div { padding: 0 .7rem; }
@@ -129,7 +144,7 @@
   <div class="wrap">
     <header>
       <a class="logo" href="/">
-        <svg width="40" height="47" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2c4 3 9 4.500 14 4.500V19c0 9-5.500 15-14 19C8.500 34 3 28 3 19V6.500C8 6.500 13 5 17 2z"/><g transform="translate(17 17.6) scale(1.6)" stroke="none"><path fill="currentColor" d="M1.5 0.5h3v1h-3zM1.5 -1.5h3v1h-3zM-4.5 0.5h3v1h-3zM-4.5 -1.5h3v1h-3zM2.5 1.5h3v1h-3zM2.5 -2.5h3v1h-3zM-5.5 1.5h3v1h-3zM-5.5 -2.5h3v1h-3zM3.5 2.5h3v1h-3zM3.5 -3.5h3v1h-3zM-6.5 2.5h3v1h-3zM-6.5 -3.5h3v1h-3z"/><path fill="#7cc0f2" d="M0.5 1.5h1v3h-1zM0.5 -4.5h1v3h-1zM-1.5 1.5h1v3h-1zM-1.5 -4.5h1v3h-1zM1.5 2.5h1v3h-1zM1.5 -5.5h1v3h-1zM-2.5 2.5h1v3h-1zM-2.5 -5.5h1v3h-1zM2.5 3.5h1v3h-1zM2.5 -6.5h1v3h-1zM-3.5 3.5h1v3h-1zM-3.5 -6.5h1v3h-1z"/></g></svg>
+        <svg width="40" height="47" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2c4 3 9 4.500 14 4.500V19c0 9-5.500 15-14 19C8.500 34 3 28 3 19V6.500C8 6.500 13 5 17 2z"/><g transform="translate(17 17.6) scale(1.6)" stroke="none"><path fill="currentColor" d="M1.5 0.5h3v1h-3zM1.5 -1.5h3v1h-3zM-4.5 0.5h3v1h-3zM-4.5 -1.5h3v1h-3zM2.5 1.5h3v1h-3zM2.5 -2.5h3v1h-3zM-5.5 1.5h3v1h-3zM-5.5 -2.5h3v1h-3zM3.5 2.5h3v1h-3zM3.5 -3.5h3v1h-3zM-6.5 2.5h3v1h-3zM-6.5 -3.5h3v1h-3z"/><path fill="#dfe8e6" d="M0.5 1.5h1v3h-1zM0.5 -4.5h1v3h-1zM-1.5 1.5h1v3h-1zM-1.5 -4.5h1v3h-1zM1.5 2.5h1v3h-1zM1.5 -5.5h1v3h-1zM-2.5 2.5h1v3h-1zM-2.5 -5.5h1v3h-1zM2.5 3.5h1v3h-1zM2.5 -6.5h1v3h-1zM-3.5 3.5h1v3h-1zM-3.5 -6.5h1v3h-1z"/></g></svg>
         <span>steelpush <b>AQA</b></span>
       </a>
       <nav class="menu">
@@ -149,6 +164,7 @@
   <main>
     <div class="hero">
       <div class="scene" aria-hidden="true">
+        <div class="aurora"></div>
         <svg class="far" viewBox="0 0 1200 300" preserveAspectRatio="none">
           <defs>
             <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4854"/><stop offset=".8" stop-color="#3a4854" stop-opacity="0"/></linearGradient>
@@ -163,7 +179,7 @@
       <section class="intro wrap">
         <h1>Anastasiya Tys</h1>
         <p class="role">QA Engineer</p>
-        <p class="lead">Lucky me, this field is full of fascinating, never-ending stuff to explore. Because <em>shift</em> everywhere, not only left!</p>
+        <p class="lead">Lucky me, this field is full of fascinating, never-ending stuff to explore. Because <em>shift everywhere</em>, not only left!</p>
         <p class="more">And that's not only about the SDLC. QA starts in the machine's hardware and ends somewhere thousands of kilometres away, in the cloud.</p>
         <div class="buttons">
           <a class="btn metal" href="https://github.com/steelpush-aqa?tab=repositories">
@@ -174,7 +190,7 @@
           <span class="btn soon">Read the Blog<small>soon</small></span>
         </div>
         <p class="links">
-          <a href="mailto:YOUR-ADDRESS@gmail.com">Email</a>
+          <a href="mailto:anastasiya.tys@gmail.com">Email</a>
           <a href="https://github.com/steelpush-aqa">GitHub</a>
           <a href="https://www.linkedin.com/in/anastasiya-tys">LinkedIn</a>
         </p>
@@ -250,7 +266,10 @@
           const side = Math.sign(ny) / Math.hypot(nx, ny, nz);
           const light = Math.max(0, Math.min(1, .34 - nx * side * .62 + ny * side * .5));
           const ice = y > .40 + .16 * rand(i, j);
-          const from = ice ? [92, 111, 129] : [20, 26, 33], to = ice ? [198, 211, 221] : [116, 135, 151];
+          // thin emerald veins in the steel
+          const vein = Math.abs(smooth(p[0] * 13 + y * 5 + 3, y * 7 + 8) - .5) < .034;
+          const from = vein ? [9, 46, 37] : ice ? [92, 111, 129] : [20, 26, 33];
+          const to = vein ? [62, 178, 138] : ice ? [198, 211, 221] : [116, 135, 151];
           ctx.fillStyle = ctx.strokeStyle = `rgb(${from.map((v, k) => Math.round(v + (to[k] - v) * light))})`;
           ctx.beginPath();
           [p, q, r].forEach((v, k) => ctx[k ? 'lineTo' : 'moveTo'](...screen(v)));
