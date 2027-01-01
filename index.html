@@ -143,6 +143,17 @@
     .four h2 { margin: .5rem 0 .3rem; font-size: 1.35rem; font-weight: 400; }
     .four p { color: var(--muted); font-size: .98rem; line-height: 1.5; }
 
+        /* copper details */
+    :root { --copper: #c98d61; }
+    .role, .logo b, .four svg { color: var(--copper); }
+    .role::after { background: linear-gradient(90deg, var(--copper), transparent); }
+    .logo g path:first-child { fill: var(--copper); }
+    header .btn, .btn.metal { border-color: var(--copper); }
+    header a.btn:hover { background: rgba(201, 141, 97, .16); }
+    .btn.metal { background: linear-gradient(160deg, #cf966b, #ac7149); color: #17130d; }
+    a.btn.metal:hover { background: linear-gradient(160deg, #dca67d, #bd8057); }
+    .btn.metal::after { background: linear-gradient(105deg, transparent 40%, rgba(255,240,225,.5) 50%, transparent 60%); }
+    
     @media (max-width: 60rem) {
       header { flex-wrap: wrap; }
       .menu { order: 3; width: 100%; flex-wrap: wrap; gap: .4rem 1.4rem; }
