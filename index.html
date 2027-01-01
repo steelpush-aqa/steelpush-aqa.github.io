@@ -26,8 +26,6 @@
       color: var(--text);
       font: 400 1.05rem/1.6 Ubuntu, system-ui, sans-serif;
     }
-    /* the stone wall behind everything */
-    body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("stone.jpg?v=2") center / cover; filter: brightness(1.45) contrast(1.1); }
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 2px solid var(--emerald); outline-offset: 4px; border-radius: 4px; }
     p { margin: 0; }
@@ -113,6 +111,30 @@
     .btn.metal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(200,255,232,.35) 50%, transparent 60%); transform: translateX(-100%); }
     a.btn.metal:hover::after { transform: translateX(100%); transition: transform .7s; }
 
+        /* livelier lights and mist */
+    body { background: linear-gradient(#0f1417, #18221f 70%, #1a2427) fixed var(--bg); }
+    .aurora { animation: lights 9s ease-in-out infinite alternate; }
+    .scene::before { content: ""; position: absolute; inset: -5% -10% 25% 24%; filter: blur(30px); mix-blend-mode: screen;
+      -webkit-mask: linear-gradient(transparent, #000 35%, #000 60%, transparent); mask: linear-gradient(transparent, #000 35%, #000 60%, transparent);
+      background:
+        radial-gradient(6% 60% at 22% 45%, rgba(95,215,170,.55), transparent),
+        radial-gradient(12% 50% at 48% 40%, rgba(60,150,165,.5), transparent),
+        radial-gradient(6% 70% at 72% 38%, rgba(95,215,170,.55), transparent);
+      animation: lights-back 13s ease-in-out infinite alternate; }
+    @keyframes lights {
+      0%   { transform: translateX(-9%) skewX(-22deg) scaleY(.85); opacity: .45; }
+      50%  { transform: translateX(1%) skewX(-8deg) scaleY(1.1); opacity: 1; }
+      100% { transform: translateX(10%) skewX(-16deg) scaleY(.92); opacity: .6; }
+    }
+    @keyframes lights-back {
+      0%   { transform: translateX(10%) skewX(-4deg) scaleY(1.1); opacity: .8; }
+      50%  { transform: translateX(0) skewX(-20deg) scaleY(.85); opacity: .3; }
+      100% { transform: translateX(-10%) skewX(-10deg) scaleY(1.05); opacity: .9; }
+    }
+    .mist { animation-duration: 14s; }
+    .mist.two { animation-duration: 21s; }
+    @keyframes drift { from { transform: translate(-17%, 3%) scaleY(.9); } to { transform: translate(17%, -5%) scaleY(1.15); } }
+    
     /* four columns */
     .four { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 2.5rem 4rem; text-align: center; }
     .four div { padding: 0 1.2rem; }
@@ -132,12 +154,12 @@
       .intro { padding-block: 2.8rem 17rem; }
       .scene canvas { height: 21rem; }
       .far { height: 13rem; }
-      .aurora { inset: auto -10% 7rem 15%; height: 22rem; }
+      .aurora, .scene::before { inset: auto -10% 7rem 15%; height: 22rem; }
       .mist { height: 14rem; bottom: -3rem; }
       header .btn { display: none; }
       .four div { padding: 0 .7rem; }
     }
-    @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
